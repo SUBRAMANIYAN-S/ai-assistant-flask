@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Edit Expense #{{ row[0] }} — Expense Tracker{% endblock %}
+
+{% block content %}
+<h1>Edit Expense #{{ row[0] }}</h1>
+
+<form method="POST" action="{{ url_for('edit', txn_no=row[0]) }}" class="expense-form">
+  <div class="form-group">
+    <label for="txn_date">Date</label>
+    <input type="date" id="txn_date" name="txn_date" value="{{ row[1] }}" required />
+  </div>
+
+  <div class="form-group">
+    <label for="expense_type">Expense Type</label>
+    <select id="expense_type" name="expense_type" required>
+      {% for et in expense_types %}
+        <option value="{{ et }}" {% if et == row[2] %}selected{% endif %}>{{ et }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="spend_at">Spend At</label>
+    <select id="spend_at" name="spend_at" required>
+      {% for pm in payment_methods %}
+        <option value="{{ pm }}" {% if pm == row[3] %}selected{% endif %}>{{ pm }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="amount">Amount</label>
+    <input type="number" id="amount" name="amount" step="0.01" min="0"
+           value="{{ "%.2f"|format(row[4]) }}" required />
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}
