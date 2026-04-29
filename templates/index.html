@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Expenses — Expense Tracker{% endblock %}
+
+{% block content %}
+<h1>Expense Transactions</h1>
+
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Transaction No</th>
+        <th>Date</th>
+        <th>Expense Type</th>
+        <th>Spend At</th>
+        <th class="text-right">Amount</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td class="text-right">{{ "%.2f"|format(row[4]) }}</td>
+        <td class="actions">
+          <a href="{{ url_for('edit', txn_no=row[0]) }}" class="btn btn-sm btn-edit">Edit</a>
+          <form method="POST" action="{{ url_for('delete', txn_no=row[0]) }}" class="inline"
+                onsubmit="return confirm('Delete this expense?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty">No expenses recorded yet. <a href="{{ url_for('add') }}">Add one</a>.</p>
+{% endif %}
+{% endblock %}
